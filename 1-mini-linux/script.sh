@@ -3,12 +3,29 @@
 # Author: Albin Lager
 # Course: Applied Script
 # Exercise: 0 - Linux
-# Version: 1.0
+# Version: 1.1
 
-echo "========================================"
-echo "           Applied Script"
-echo "========================================"
+# Variables
+author="Albin Lager"
+version="1.1"
+current_date=$(date "+%Y-%m-%d %H:%M:%S")
 
-echo ""
+# Functions
+print_header() {
+    echo ""
+    echo "========================================"
+    echo "  $1"
+    echo "========================================"
+    echo ""
+}
+
+# Main
+print_header "Applied Script"
+
+echo "Author: $author"
+echo "Version: $version"
+echo "Date: $current_date"
+
+print_header "Exercise 0"
+
 echo "Script executed successfully!"
-echo "Date: $(date)"
