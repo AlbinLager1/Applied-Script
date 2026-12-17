@@ -4,13 +4,14 @@
 # Author: Albin Lager
 # Course: Applied Script
 # Exercise: 0 - Linux
-# Version: 2.1
+# Version: 2.2
 # ==========================================
 
 # Variables
 author="Albin Lager"
-version="2.1"
+version="2.2"
 current_date=$(date "+%Y-%m-%d %H:%M:%S")
+error_count=0
 
 # Print section headers
 print_header() {
@@ -19,6 +20,12 @@ print_header() {
     echo "  $1"
     echo "=========================================="
     echo ""
+}
+
+# Error handling
+report_error() {
+    echo "[ERROR] $1" >&2
+    ((error_count += 1))
 }
 
 # Report information
@@ -53,11 +60,11 @@ resource_usage() {
     print_header "RESOURCE USAGE"
 
     echo "Memory usage:"
-    free -h
+    free -h || report_error "Unable to read memory usage"
 
     echo ""
     echo "Disk usage for project filesystem:"
-    df -h .
+    df -h . || report_error "Unable to read disk usage"
 }
 
 # Project information
@@ -65,14 +72,8 @@ project_info() {
     print_header "PROJECT INFORMATION"
 
     echo "Script name: $0"
-
-    echo ""
-    echo "Script size:"
-    du -h "$0"
-
-    echo ""
-    echo "Number of lines:"
-    wc -l < "$0"
+    echo "Script size: $(wc -c < "$0") bytes"
+    echo "Number of lines: $(wc -l < "$0")"
 }
 
 # Main function
@@ -87,6 +88,14 @@ main() {
     project_info
 
     print_header "END OF REPORT"
+
+    echo "Errors: $error_count"
+
+    if [ "$error_count" -gt 0 ]; then
+        return 1
+    fi
+
+    return 0
 }
 
 # Network connectivity
@@ -98,7 +107,7 @@ network_info() {
     if ping -c 2 127.0.0.1 > /dev/null; then
         echo "Loopback test: OK"
     else
-        echo "Loopback test: FAILED" >&2
+        report_error "Loopback test failed"
     fi
 
     echo ""
@@ -107,7 +116,7 @@ network_info() {
     if git ls-remote --exit-code origin HEAD > /dev/null; then
         echo "GitHub connection: OK"
     else
-        echo "GitHub connection: FAILED" >&2
+        report_error "GitHub connection failed"
     fi
 }
 
