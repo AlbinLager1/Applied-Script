@@ -4,12 +4,12 @@
 # Author: Albin Lager
 # Course: Applied Script
 # Exercise: 0 - Linux
-# Version: 2.0
+# Version: 2.1
 # ==========================================
 
 # Variables
 author="Albin Lager"
-version="2.0"
+version="2.1"
 current_date=$(date "+%Y-%m-%d %H:%M:%S")
 
 # Print section headers
@@ -83,9 +83,32 @@ main() {
     user_info
     system_info
     resource_usage
+    network_info
     project_info
 
     print_header "END OF REPORT"
+}
+
+# Network connectivity
+network_info() {
+    print_header "NETWORK CONNECTIVITY"
+
+    echo "Testing local network stack..."
+
+    if ping -c 2 127.0.0.1 > /dev/null; then
+        echo "Loopback test: OK"
+    else
+        echo "Loopback test: FAILED" >&2
+    fi
+
+    echo ""
+    echo "Testing GitHub repository connection..."
+
+    if git ls-remote --exit-code origin HEAD > /dev/null; then
+        echo "GitHub connection: OK"
+    else
+        echo "GitHub connection: FAILED" >&2
+    fi
 }
 
 # Execute script
