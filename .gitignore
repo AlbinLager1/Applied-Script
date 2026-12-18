@@ -1,25 +1,8 @@
 # Generated output files
-1-mini-linux/data.txt
-1-mini-linux/error.txt
-1-mini-linux/test.txt
+1-mini-linux/*.txt
 
 # Log files
 *.log
 
 # Environment variables
 .env
-
-# Python
-__pycache__/
-*.pyc
-.venv/
-
-# Editor files
-.vscode/
-*.swp
-*.swo
-*~
-
-# Operating system files
-.DS_Store
-Thumbs.db
