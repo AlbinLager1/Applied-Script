@@ -3,13 +3,13 @@
 # ==========================================
 # Author: Albin Lager
 # Course: Applied Script
-# Exercise: 0 - Linux
-# Version: 2.2
+# Exercise: 0/1 - Linux
+# Version: 2.3
 # ==========================================
 
 # Variables
 author="Albin Lager"
-version="2.2"
+version="2.3"
 current_date=$(date "+%Y-%m-%d %H:%M:%S")
 error_count=0
 
@@ -59,6 +59,14 @@ system_info() {
 resource_usage() {
     print_header "RESOURCE USAGE"
 
+    echo "Available processing units:"
+    nproc || report_error "Unable to read CPU count"
+
+    echo ""
+    echo "System uptime:"
+    uptime -p || report_error "Unable to read uptime"
+
+    echo ""
     echo "Memory usage:"
     free -h || report_error "Unable to read memory usage"
 
@@ -72,6 +80,15 @@ project_info() {
     print_header "PROJECT INFORMATION"
 
     echo "Script name: $0"
+
+    echo "Absolute path:"
+    realpath "$0" || report_error "Unable to resolve path"
+
+    echo ""
+    echo "Last modification:"
+    stat -c '%y' "$0" || report_error "Unable to read modification time"
+
+    echo ""
     echo "Script size: $(wc -c < "$0") bytes"
     echo "Number of lines: $(wc -l < "$0")"
 }
