@@ -8,3 +8,18 @@
 
 # Environment variables
 .env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Editor files
+.vscode/
+*.swp
+*.swo
+*~
+
+# Operating system files
+.DS_Store
+Thumbs.db
