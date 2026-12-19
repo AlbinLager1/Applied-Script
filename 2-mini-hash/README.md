@@ -63,3 +63,7 @@ algorithms such as Argon2id with unique salts.
 
 This section will be updated after the peer review and
 GitHub pull request have been completed.
+
+##Pwned by Partner
+![Pwned](pwned.png)
+*All 10 passwords cracked. Make a better one next time!*
