@@ -115,3 +115,21 @@ integrity of commits.
 
 The public key is registered on GitHub as a Signing
 Key, while the private key remains on the local system.
+
+### LinPEAS Observations
+
+LinPEAS was executed in the Kali Linux test environment
+as the ordinary user kali (UID 1000), without sudo.
+
+| Check | LinPEAS | Custom script | Manual verification |
+|---|---|---|---|
+| ASLR | Enabled | Full ASLR enabled | Value 2 |
+| /etc/passwd | No writable warning | Not writable | Not writable |
+
+The results were consistent across all three verification
+methods. No misconfigurations were identified by these
+two specific checks.
+
+The original LinPEAS report is stored locally and is not
+committed to GitHub because it may contain sensitive
+system information.
