@@ -2,6 +2,8 @@
 import platform
 import sys
 import hashlib 
+import time
+from pathlib import Path
 
 # OS Detect
 system = platform.system()
@@ -23,3 +25,34 @@ print(f"[+] EICAR SHA-256: {sha256_hash}")
 
 # Generate VirusTotal lookup URL
 print(f"[+] VirusTotal: https://www.virustotal.com/gui/file/{sha256_hash}")
+
+# Define test file path
+file_path = Path.home() / "script-test.txt"
+
+# Write test data
+with open(file_path, "w", encoding="utf-8") as file:
+    file.write("Hello from Python!")
+
+print(f"[+] File created: {file_path}")
+
+time.sleep(3)
+
+try:
+    with open(file_path, "r", encoding="utf-8") as file:
+        content = file.read()
+
+        # Verify file content
+    if content == "Hello from Python!":
+        print("[+] File content is unchanged.")
+    else:
+        print("[!] File content has been modified.")
+
+except FileNotFoundError:
+    print("[-] File not found.")
+
+except PermissionError:
+    print("[-] Access denied.")
+
+except OSError as error:
+    print(f"[-] File operation failed: {error}")
+
