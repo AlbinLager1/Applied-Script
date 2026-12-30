@@ -4,12 +4,12 @@
 # Author: Albin Lager
 # Course: Applied Script
 # Exercise: 0/1 - Linux
-# Version: 2.3
+# Version: 2.4
 # ==========================================
 
 # Variables
 author="Albin Lager"
-version="2.3"
+version="2.4"
 current_date=$(date "+%Y-%m-%d %H:%M:%S")
 error_count=0
 
@@ -103,6 +103,7 @@ main() {
     resource_usage
     network_info
     project_info
+    security_checks
 
     print_header "END OF REPORT"
 
@@ -134,6 +135,53 @@ network_info() {
         echo "GitHub connection: OK"
     else
         report_error "GitHub connection failed"
+    fi
+}
+
+# Security configuration checks
+# Adapted from LinPEAS release 20261230-074ae668
+# https://github.com/peass-ng/PEASS-ng
+
+security_checks() {
+    print_header "SECURITY CONFIGURATION"
+
+    # LinPEAS line 8762 - ASLR configuration
+    echo "Checking ASLR..."
+
+    local aslr
+
+    if aslr=$(cat /proc/sys/kernel/randomize_va_space 2>/dev/null); then
+        case "$aslr" in
+            0)
+                echo "[WARNING] ASLR is disabled"
+                ;;
+            1)
+                echo "[WARNING] ASLR is partially enabled"
+                ;;
+            2)
+                echo "[OK] Full ASLR is enabled"
+                ;;
+            *)
+                report_error "Unexpected ASLR configuration"
+                ;;
+        esac
+    else
+        report_error "Unable to read ASLR configuration"
+    fi
+
+    echo ""
+
+    # LinPEAS line 24586 - passwd write permissions
+    echo "Checking /etc/passwd permissions..."
+
+    if [ "$EUID" -eq 0 ]; then
+        echo "[WARNING] Run as a non-root user for this check"
+    elif [ ! -f /etc/passwd ]; then
+        report_error "/etc/passwd is missing"
+    elif [ -w /etc/passwd ]; then
+        echo "[WARNING] /etc/passwd is writable by the current user"
+    else
+        echo "[OK] /etc/passwd is not writable by the current user"
     fi
 }
 

@@ -71,3 +71,47 @@ using a private GitHub repository.
 - File permissions
 - Error handling
 - Git version control
+
+## Bonus 1 - LinPEAS Security Analysis
+
+Version 2.4 introduces two security configuration checks
+adapted from the LinPEAS project.
+
+Source: https://github.com/peass-ng/PEASS-ng
+
+Release: 20261230-074ae668
+
+| Security check | Source line | Purpose |
+|---|---|---|
+| ASLR configuration | 8762 | Detects disabled or partially enabled ASLR |
+| /etc/passwd permissions | 24586 | Detects unexpected write access by an ordinary user |
+
+The checks are read-only and do not modify any system
+configuration or require administrator privileges.
+
+Security warnings indicate potential misconfigurations,
+not confirmed vulnerabilities.
+
+### Validation
+
+The implemented checks were tested in Kali Linux
+as a non-root user on 2026-12-30.
+
+- Full ASLR was enabled.
+- /etc/passwd was not writable by the current user.
+- No execution errors occurred.
+- Exit code: 0.
+
+## Bonus 2 - SSH Commit Signing
+
+Git is configured to sign commits using an Ed25519
+SSH key pair.
+
+Ed25519 is a public-key digital signature algorithm
+that provides strong security with small keys.
+
+Commit signing helps verify the authenticity and
+integrity of commits.
+
+The public key is registered on GitHub as a Signing
+Key, while the private key remains on the local system.
