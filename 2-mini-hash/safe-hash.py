@@ -50,7 +50,8 @@ def md5_hash(text):
     Security Note:
         MD5 is cryptographically broken and vulnerable to collision attacks.
         It should not be used for password storage or security-sensitive applications.
-        Consider using SHA-256 or bcrypt instead for real-world applications.
+        Consider using Argon2id, scrypt or bcrypt with unique salts
+        for real-world password storage.
     """
     # encode() konverterar sträng till bytes, vilket krävs av hashlib
     # hexdigest() returnerar hash-värdet som en hexadecimal sträng
