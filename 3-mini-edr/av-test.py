@@ -27,13 +27,22 @@ print(f"[+] EICAR SHA-256: {sha256_hash}")
 print(f"[+] VirusTotal: https://www.virustotal.com/gui/file/{sha256_hash}")
 
 # Define test file path
-file_path = Path.home() / "script-test.txt"
+file_path = Path.home() / "AV-TEST-NOT-DANGEROUS.txt"
 
 # Write test data
-with open(file_path, "w", encoding="utf-8") as file:
-    file.write("Hello from Python!")
+try:
+    with open(file_path, "w", encoding="utf-8") as file:
+        file.write(eicar_str)
 
-print(f"[+] File created: {file_path}")
+    print(f"[+] File created: {file_path}")
+
+except PermissionError:
+    print("[-] Permission denied while creating file.")
+    sys.exit(1)
+
+except OSError as error:
+    print(f"[-] Failed to create file: {error}")
+    sys.exit(1)
 
 time.sleep(3)
 
@@ -42,7 +51,7 @@ try:
         content = file.read()
 
         # Verify file content
-    if content == "Hello from Python!":
+    if content == eicar_str:
         print("[+] File content is unchanged.")
     else:
         print("[!] File content has been modified.")
